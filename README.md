@@ -1,24 +1,48 @@
-# 期末复习 Skill · Exam Revision
+# 期末复习 · Exam Revision
 
-**课件攒了一学期，复习不用从“新建空白文档”开始。**
+**把一学期的 PDF、Word 和 PPTX 课件整理成能直接用来复习的讲义和练习卷。** 你可以先看知识地图，再按章节学例题，考前翻速查表。做完练习后打开独立的答案文件，遇到疑问还能按出处回到原课件。
 
-把 **Word、PDF、PPTX 课件**整理成 Markdown 复习包：知识地图、好懂的讲解、例题、考前速查，以及默认 3 套练习卷。答案单独放，先做题时少一点“顺手偷看”。
+这是一个可以在 DeepSeek Harness（DSH）中安装的技能插件，也支持 Codex 等本地 Skill 工具。脚本在本机提取文字、保存进度。讲解和出题使用当前模型，处理私人资料前请确认模型的数据处理规则。
 
 [中文](#中文) · [English](#english) · [MIT License](LICENSE) · [CI](https://github.com/loglixiaobu/exam-revision-skill/actions/workflows/tests.yml)
 
 <a id="中文"></a>
 ## 中文
 
+### 在 DSH 里怎么用
+
+**1. 安装一次。** 在 DSH 的 **插件 → 添加插件** 中粘贴下面这一行，安装并启用「期末复习」。如提示重启，重启后打开新对话。
+
+```text
+github:loglixiaobu/exam-revision-skill
+```
+
+**2. 没带课件也能试。** 在聊天框发送下面这句话。插件自带两份讲查找算法的原创小课件，会用它们做一份精简讲义、一套短练习和独立解析。生成后先打开「复习包-示例」里的 `00-开始阅读.md`。
+
+```text
+/exam-revision 用自带示例试一次
+```
+
+**3. 换成自己的课件。** 把资料放在项目的「课件」文件夹里，或把文件附在对话中并说明要用哪些。可以直接复制这条指令，把文件夹名改成自己的。
+
+```text
+/exam-revision 把“课件”整理成详细复习包。用例子讲清难点，出 3 套练习卷，答案单独放。保存到“复习包”。
+```
+
+做到一半想接着学，在同一个项目里发送 `/exam-revision 继续“复习包”，先检查进度，保留我改过的笔记`。如果找不到入口，输入 `/exam` 查看技能建议，并确认插件已启用。
+
+选择多份文件或临时附件时，助手会把你选中的课件复制到项目里的新文件夹，供下次接着用。请保留这个文件夹。原件修改后，副本不会自动更新。直接指定整个课程目录时，助手会跟踪该目录中的原件。
+
+适用于 DSH `^0.3.0-rc.2`。请使用能读取文件、运行本地脚本的会话。DSH 提供内置 Python 时优先使用它。无需为 DSH 再运行下方的 Codex 安装脚本。也可从[版本页](https://github.com/loglixiaobu/exam-revision-skill/releases)下载 `.tgz` 包，用「添加插件」选择本地安装包。
+
 ### 先翻两页，看看合不合胃口
 
-- [详细复习示例](examples/demo-output/02-详细复习.md)：概念怎么理解、题怎么一步步做、哪里容易踩坑。
-- [精简复习示例](examples/demo-output/02-精简复习.md)：核心结论、使用条件和最小例题，方便考前回顾。
-- [自测卷](examples/demo-output/练习卷/A-基础.md) · [独立解析](examples/demo-output/答案/A-解析.md)：做完再对答案。
-- [原创 Word / PDF 示例输入](examples/demo-inputs/)：可以直接试跑，不含私人课件。
+- [详细复习示例](https://github.com/loglixiaobu/exam-revision-skill/blob/main/examples/demo-output/02-详细复习.md)讲解概念、例题步骤和易错点。
+- [精简复习示例](https://github.com/loglixiaobu/exam-revision-skill/blob/main/examples/demo-output/02-精简复习.md)保留核心结论、使用条件和最小例题。
+- 先做[自测卷](https://github.com/loglixiaobu/exam-revision-skill/blob/main/examples/demo-output/练习卷/A-基础.md)，再打开[独立解析](https://github.com/loglixiaobu/exam-revision-skill/blob/main/examples/demo-output/答案/A-解析.md)核对答案。
+- [原创 Word 和 PDF 示例课件](https://github.com/loglixiaobu/exam-revision-skill/tree/main/examples/demo-inputs)可以直接试跑。
 
-它适合 Codex 等支持本地 Skill 的工具，不是独立聊天网站。**宿主模型负责理解和讲解，脚本负责提取来源、保存进度和基础检查。**
-
-### 安装：把这段话交给 Codex
+### 在 Codex 中安装
 
 > 请将 https://github.com/loglixiaobu/exam-revision-skill 下载到临时目录，阅读 README 和安装脚本后，把 exam-revision Skill 安装到当前项目。如果已有安装，先检查差异，不要覆盖我的修改。安装后检查所需 Python 依赖，并告诉我如何开始。
 
@@ -122,6 +146,8 @@ python scripts/check_pack.py examples/demo-output --mode both --papers 3
 
 GitHub Actions 配置会在 Ubuntu、Windows、macOS 的 Python 3.12 上运行测试，并在 Ubuntu 检查最低支持的 Python 3.10。**配置存在不代表三平台已通过**，请以对应提交的实际运行结果为准；脚本测试也不等于 Codex 或 WorkBuddy 应用级验收。
 
+验证 DSH 插件时，再用 Node.js 22+ 运行 `npm test`。执行 `npm pack` 后，用 `python tests/verify_dsh_pack.py dsh-exam-revision-1.0.0.tgz` 核对安装包内容并试跑示例。需要兼容版本的 pypdf。
+
 测试范围和未验证项见[测试报告](TEST_REPORT.md)，技能入口为 [SKILL.md](SKILL.md)。
 
 ### 帮它变得更好用
@@ -145,18 +171,26 @@ Turn **Word, PDF, and PPTX course materials** into a Markdown revision pack: a k
 
 [Back to 中文](#中文)
 
+### Use in DeepSeek Harness
+
+1. Open **Plugins → Add plugin**, paste `github:loglixiaobu/exam-revision-skill`, then install and enable **Exam revision**. Restart if prompted. A `.tgz` package is also available on the [releases page](https://github.com/loglixiaobu/exam-revision-skill/releases).
+2. In a new chat, send `/exam-revision Use the bundled demo in English`. The two original files on search algorithms supply a small example for concise notes, one practice paper and separate answers.
+3. Try `/exam-revision Use my course-materials folder to write detailed notes in English and three practice papers with separate solutions. Save to revision-pack.` Open `00-开始阅读.md` first. Later, use `/exam-revision Resume revision-pack and keep my edits` in the same project.
+
+Requires DSH `^0.3.0-rc.2` and a session with file and shell access. The skill prefers DSH's bundled Python when available. Extraction runs locally. The configured model processes course content to explain concepts and write questions. The Codex setup below is independent.
+
+For selected files or temporary attachments, the assistant saves a copy of just those files in a new project folder. Keep it for resuming later. Edits to the originals do not update this snapshot. When you specify a whole course folder, the workflow tracks the files there directly.
+
 ### Take a look before installing
 
 The included demo is in Chinese:
 
-- [Detailed notes](examples/demo-output/02-详细复习.md): concepts, intuitive examples, formal steps, and common mistakes.
-- [Concise notes](examples/demo-output/02-精简复习.md): core results, essential conditions, and small worked examples.
-- [Practice paper](examples/demo-output/练习卷/A-基础.md) · [Separate answers](examples/demo-output/答案/A-解析.md)
-- [Original Word / PDF demo inputs](examples/demo-inputs/): ready to try, with no private course materials.
+- [Detailed notes](https://github.com/loglixiaobu/exam-revision-skill/blob/main/examples/demo-output/02-详细复习.md) cover concepts, intuitive examples, formal steps and common mistakes.
+- [Concise notes](https://github.com/loglixiaobu/exam-revision-skill/blob/main/examples/demo-output/02-精简复习.md) include core results, essential conditions and small worked examples.
+- [Practice paper](https://github.com/loglixiaobu/exam-revision-skill/blob/main/examples/demo-output/练习卷/A-基础.md) · [Separate answers](https://github.com/loglixiaobu/exam-revision-skill/blob/main/examples/demo-output/答案/A-解析.md)
+- [Original Word and PDF demo inputs](https://github.com/loglixiaobu/exam-revision-skill/tree/main/examples/demo-inputs)
 
-This is a local Skill for tools such as Codex, not a standalone chat app. **The host model explains the material and writes the pack. The scripts extract sources, save progress, and run basic checks.**
-
-### Install: give Codex this prompt
+### Install in Codex
 
 > Download https://github.com/loglixiaobu/exam-revision-skill to a temporary directory. Read the README and installer, then install the exam-revision Skill in the current project. If an installation already exists, check the differences first and do not overwrite my changes. Check the required Python dependencies afterward and tell me how to start.
 
@@ -261,6 +295,8 @@ python scripts/check_pack.py examples/demo-output --mode both --papers 3
 ```
 
 GitHub Actions is configured to run Python 3.12 tests on Ubuntu, Windows, and macOS, plus the minimum supported Python 3.10 on Ubuntu. **A workflow file does not prove that all three platforms passed.** Check the actual runs for the relevant commit. Script tests are also not application-level acceptance tests for Codex or WorkBuddy.
+
+For DSH, run `npm test` with Node.js 22+, then `npm pack` and `python tests/verify_dsh_pack.py dsh-exam-revision-1.0.0.tgz`. The archive check uses pypdf to exercise the bundled example.
 
 See the [test report](TEST_REPORT.md) for tested scope and remaining gaps, and [SKILL.md](SKILL.md) for the Skill entry point. The supporting technical guides are currently in Chinese.
 

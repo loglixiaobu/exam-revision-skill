@@ -1,0 +1,27 @@
+{
+  "name": "dsh-exam-revision",
+  "version": "1.0.0",
+  "description": "Build study notes, source references and practice papers with separate answers from PDF, DOCX and PPTX course materials in DeepSeek Harness.",
+  "author": "Han Li (loglixiaobu)",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://github.com/loglixiaobu/exam-revision-skill#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/loglixiaobu/exam-revision-skill.git" },
+  "keywords": ["dsh-plugin", "deepseek-harness", "exam-revision", "study", "practice-papers"],
+  "engines": { "dsh": "^0.3.0-rc.2" },
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./dsh/icon.png"
+  },
+  "files": [
+    "index.js", "cordis.patch.yml", "dsh/guide.md", "dsh/collect.py", "dsh/icon.png",
+    "locale/zh.json", "locale/en.json", "SKILL.md", "agents/openai.yaml", "requirements.txt",
+    "references/input-handling.md", "references/output-contract.md", "references/resume.md",
+    "references/teaching-style.md", "references/install.md",
+    "scripts/check_pack.py", "scripts/extract_sources.py", "scripts/session.py", "scripts/install.py",
+    "examples/demo-inputs/01-search.pdf", "examples/demo-inputs/02-boundaries.docx"
+  ],
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } },
+  "scripts": { "test": "node --test tests/dsh.test.mjs" }
+}

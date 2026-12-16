@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "期末复习 · Exam Revision",
+    "description": "在聊天框输入 /exam-revision 并指定 PDF、Word（DOCX）或 PPTX 课件，让 DSH 整理带出处的讲义、速查表、练习卷和独立答案。可按章节续做。发送「/exam-revision 用自带示例试一次」即可体验。脚本在本地提取文字，讲解和出题会使用当前模型。扫描页和复杂公式需核对。"
+  }
+}
