@@ -1,0 +1,34 @@
+{
+  "format": 1,
+  "title": { "zh": "期末复习 · 作者发布源", "en": "Exam revision releases" },
+  "metadata": {
+    "categories": { "skill": { "title": { "zh": "技能", "en": "Skills" } } }
+  },
+  "plugins": [
+    {
+      "name": "dsh-exam-revision",
+      "title": { "zh": "期末复习 · Exam Revision", "en": "Exam revision" },
+      "description": {
+        "zh": "用 /exam-revision 将 PDF、DOCX、PPTX 课件整理成带出处的讲义、练习卷和独立答案。支持按章节续做。发送「/exam-revision 用自带示例试一次」即可体验。",
+        "en": "Use /exam-revision to turn PDF, DOCX and PPTX course materials into notes with source references, practice papers and separate answers. Resume by chapter or try the bundled sample."
+      },
+      "author": "Han Li (loglixiaobu)",
+      "homepage": "https://github.com/loglixiaobu/exam-revision-skill#readme",
+      "repository": { "url": "https://github.com/loglixiaobu/exam-revision-skill" },
+      "icon": "https://raw.githubusercontent.com/loglixiaobu/exam-revision-skill/07dd91de427350b921326837cc063bf88fc6160d/dsh/icon.png",
+      "metadata": { "category": "skill", "keywords": ["exam-revision", "期末复习", "课件", "练习卷", "PDF", "PPTX", "DOCX"] },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1797414773,
+          "engines": { "dsh": "^0.3.0-rc.2" },
+          "source": {
+            "type": "git",
+            "url": "https://github.com/loglixiaobu/exam-revision-skill",
+            "commit": "07dd91de427350b921326837cc063bf88fc6160d"
+          }
+        }
+      ]
+    }
+  ]
+}
