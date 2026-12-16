@@ -1,0 +1,6 @@
+# These files contain byte offsets or compressed streams, even when the PDF
+# happens to contain only ASCII. Keep Windows checkouts byte-for-byte intact.
+*.pdf binary
+*.docx binary
+*.pptx binary
+*.png binary

@@ -1,6 +1,6 @@
 {
   "name": "dsh-exam-revision",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Build study notes, source references and practice papers with separate answers from PDF, DOCX and PPTX course materials in DeepSeek Harness.",
   "author": "Han Li (loglixiaobu)",
   "license": "MIT",

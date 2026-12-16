@@ -8,6 +8,8 @@ import sys
 import tarfile
 from tempfile import TemporaryDirectory
 
+from test_demo_integrity import verify_demo_inputs
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -55,6 +57,7 @@ def exercise(package, work):
         return process.stdout
 
     demo = package / 'examples/demo-inputs'
+    verify_demo_inputs(demo)
     output = work / '复习包-示例'
     run('install.py', '--check-deps')
     run('session.py', 'init', demo, '--out', output, '--mode', 'concise', '--papers', '1')

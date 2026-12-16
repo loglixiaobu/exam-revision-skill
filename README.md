@@ -146,7 +146,7 @@ python scripts/check_pack.py examples/demo-output --mode both --papers 3
 
 GitHub Actions 配置会在 Ubuntu、Windows、macOS 的 Python 3.12 上运行测试，并在 Ubuntu 检查最低支持的 Python 3.10。**配置存在不代表三平台已通过**，请以对应提交的实际运行结果为准；脚本测试也不等于 Codex 或 WorkBuddy 应用级验收。
 
-验证 DSH 插件时，再用 Node.js 22+ 运行 `npm test`。执行 `npm pack` 后，用 `python tests/verify_dsh_pack.py dsh-exam-revision-1.0.0.tgz` 核对安装包内容并试跑示例。需要兼容版本的 pypdf。
+验证 DSH 插件时，再用 Node.js 22+ 运行 `npm test`。执行 `npm pack` 后，用 `python tests/verify_dsh_pack.py dsh-exam-revision-1.0.1.tgz` 核对安装包内容并试跑示例。请使用本次打包输出的文件名。检查会比对课件原始摘要并严格校验 PDF 的页索引，需要兼容版本的 pypdf。
 
 测试范围和未验证项见[测试报告](TEST_REPORT.md)，技能入口为 [SKILL.md](SKILL.md)。
 
@@ -296,7 +296,7 @@ python scripts/check_pack.py examples/demo-output --mode both --papers 3
 
 GitHub Actions is configured to run Python 3.12 tests on Ubuntu, Windows, and macOS, plus the minimum supported Python 3.10 on Ubuntu. **A workflow file does not prove that all three platforms passed.** Check the actual runs for the relevant commit. Script tests are also not application-level acceptance tests for Codex or WorkBuddy.
 
-For DSH, run `npm test` with Node.js 22+, then `npm pack` and `python tests/verify_dsh_pack.py dsh-exam-revision-1.0.0.tgz`. The archive check uses pypdf to exercise the bundled example.
+For DSH, run `npm test` with Node.js 22+, then `npm pack` and `python tests/verify_dsh_pack.py dsh-exam-revision-1.0.1.tgz` using the filename printed by npm. The archive check compares the sample files with their recorded hashes and opens the PDF in strict mode with pypdf.
 
 See the [test report](TEST_REPORT.md) for tested scope and remaining gaps, and [SKILL.md](SKILL.md) for the Skill entry point. The supporting technical guides are currently in Chinese.
 
