@@ -11,6 +11,17 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def matches_checkout(relative, data, checkout):
+    if data == checkout:
+        return True
+    # Git may expand LF to CRLF when switching branches on Windows. Permit
+    # only that difference in known text files, never in documents or images.
+    if relative != 'LICENSE' and Path(relative).suffix not in {
+            '.js', '.json', '.md', '.py', '.txt', '.yaml', '.yml'}:
+        return False
+    return data.replace(b'\r\n', b'\n') == checkout.replace(b'\r\n', b'\n')
+
+
 def inspect_archive(archive, target):
     package = json.loads((ROOT / 'package.json').read_text(encoding='utf-8'))
     expected = {'package.json', 'README.md', 'LICENSE', *package['files']}
@@ -21,7 +32,7 @@ def inspect_archive(archive, target):
                 raise ValueError(f'Unexpected item {member.name}')
             expected.remove(relative)
             data = bundle.extractfile(member).read()
-            if data != (ROOT / relative).read_bytes():
+            if not matches_checkout(relative, data, (ROOT / relative).read_bytes()):
                 raise ValueError(f'Archive differs from release source: {relative}')
             file = target / relative
             file.parent.mkdir(parents=True, exist_ok=True)
