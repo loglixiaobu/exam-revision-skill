@@ -15,9 +15,19 @@
       "author": "Han Li (loglixiaobu)",
       "homepage": "https://github.com/loglixiaobu/exam-revision-skill#readme",
       "repository": { "url": "https://github.com/loglixiaobu/exam-revision-skill" },
-      "icon": "https://raw.githubusercontent.com/loglixiaobu/exam-revision-skill/07dd91de427350b921326837cc063bf88fc6160d/dsh/icon.png",
+      "icon": "https://raw.githubusercontent.com/loglixiaobu/exam-revision-skill/d9377a217be78f0803859394d14446c83c84f54d/dsh/icon.png",
       "metadata": { "category": "skill", "keywords": ["exam-revision", "期末复习", "课件", "练习卷", "PDF", "PPTX", "DOCX"] },
       "versions": [
+        {
+          "version": "1.0.1",
+          "publishTimestamp": 1797416711,
+          "engines": { "dsh": "^0.3.0-rc.2" },
+          "source": {
+            "type": "git",
+            "url": "https://github.com/loglixiaobu/exam-revision-skill",
+            "commit": "d9377a217be78f0803859394d14446c83c84f54d"
+          }
+        },
         {
           "version": "1.0.0",
           "publishTimestamp": 1797414773,
